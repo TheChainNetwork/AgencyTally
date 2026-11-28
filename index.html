@@ -161,6 +161,7 @@ footer .wrap{padding-top:44px;padding-bottom:34px}
 .foot-top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line)}
 .foot-links{display:flex;gap:26px;flex-wrap:wrap}
 .foot-links a{color:var(--text);font-weight:600}
+.leg-links{display:flex;gap:20px;flex-wrap:wrap}.leg-links a{color:var(--text);font-weight:600}.leg-links a:hover{color:var(--blue)}
 .legal{padding-top:22px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--grey-2);font-size:13px}
 @media (max-width:1000px){
   .hero .wrap,.close-card,.beta-top{grid-template-columns:1fr}
@@ -394,7 +395,7 @@ footer .wrap{padding-top:44px;padding-bottom:34px}
         </div>
       </div>
       <div class="beta-foot">
-        <p>Applications take two minutes. No statements or policy data needed to apply.</p>
+        <p>Applications take two minutes. No statements or policy data needed to apply. See our <a href="terms.html">Standard Service Terms</a>.</p>
         <a class="btn btn-blue" href="mailto:pilot@agencytally.com?subject=Closed%20beta%20application">Apply for a place</a>
       </div>
     </div>
@@ -467,15 +468,13 @@ footer .wrap{padding-top:44px;padding-bottom:34px}
         <svg width="44" height="28" viewBox="0 0 86 54" aria-hidden="true"><rect width="86" height="54" rx="12" fill="#EAF2FB"/><g stroke="#2165B3" stroke-width="3.6" stroke-linecap="round"><path d="M14 14v26M21 14v26M28 14v26M35 14v26"/></g><path d="M10 33L39 21" stroke="#41A88A" stroke-width="4" stroke-linecap="round"/><g stroke="#2165B3" stroke-width="3.6" stroke-linecap="round" opacity=".55"><path d="M51 14v26M58 14v26M65 14v26"/></g><path d="M72 14v26" stroke="#2165B3" stroke-width="3.6" stroke-linecap="round" opacity=".22"/></svg>
         <span>Agency<span class="t">Tally</span></span>
       </a>
-      <div class="foot-links"><a href="#how">How it works</a><a href="#beta">Closed beta</a><a href="#data">Your data</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></div>
+      <div class="foot-links"><a href="#how">How it works</a><a href="#beta">Closed beta</a><a href="#data">Your data</a><a href="#faq">FAQ</a><a href="contact.html">Contact</a></div>
     </div>
-    <div class="legal">
-      <span>AgencyTally is a trading name of Data Jigsaw Limited. Registered in England and Wales, company number 09655831.</span>
-      <span>&copy; <span id="y">2026</span> Data Jigsaw Limited</span>
-    </div>
+    <div class="legal"><span>&copy; 2026 Data Jigsaw Limited, trading as AgencyTally. Registered in England and Wales, company number 09655831.</span><span class="leg-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Standard Service Terms</a><a href="cookies.html">Cookie Notice</a><a href="#" data-cookie-settings>Cookie settings</a></span></div>
   </div>
 </footer>
 
+<script src="consent.js"></script>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body>
 </html>
