@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgencyTally | Automated commission reconciliation for independent agencies</title>
+<meta name="description" content="AgencyTally checks every carrier commission statement against your policy records and flags missing, short and clawed-back commission. One flat monthly fee. Closed beta now open to 20 agencies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EAF2FB'/%3E%3Cg stroke='%232165B3' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M17 18v28M25 18v28M33 18v28M41 18v28'/%3E%3C/g%3E%3Cpath d='M12 38L47 25' stroke='%2341A88A' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700;6..12,800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF; --soft:#F7F8FA; --soft-2:#F1F4F7; --line:#E5E8EC; --line-2:#EEF0F3;
+  --head:#3B3C3E; --text:#4A4A4A; --grey:#6D6E70; --grey-2:#9A9CA0;
+  --blue:#2165B3; --blue-d:#1A5496; --blue-t:#EAF2FB;
+  --green:#41A88A; --green-s:#79B9A6; --green-t:#E8F5F0;
+  --orange:#F05422; --orange-t:#FEF0EA; --red:#E5484D; --red-t:#FDECEC;
+  --sans:"Nunito Sans", "Segoe UI", Arial, sans-serif;
+  --mono:"Geist Mono", ui-monospace, monospace;
+  --r:10px; --r-s:6px;
+  --sh:0 1px 2px rgba(16,24,40,.04), 0 4px 14px rgba(16,24,40,.06);
+  --sh-l:0 2px 4px rgba(16,24,40,.04), 0 18px 40px rgba(16,24,40,.08);
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--white);color:var(--text);font-family:var(--sans);font-size:17px;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.badge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.03em;color:#fff;padding:2px 6px 1px;border-radius:4px;line-height:1.4;vertical-align:2px}
+.badge.blue{background:var(--blue)} .badge.orange{background:var(--orange)}
+.topbar{background:var(--soft);border-bottom:1px solid var(--line-2);font-size:13.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px;color:var(--grey)}
+.topbar b{color:var(--green);font-weight:700}
+nav{background:#fff;border-bottom:1px solid var(--line-2);position:sticky;top:0;z-index:10}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;color:var(--head);letter-spacing:-.01em}
+.brand .t{color:var(--blue)}
+.links{display:flex;gap:30px;align-items:center}
+.links a{color:var(--head);font-size:15.5px;font-weight:600;position:relative}
+.links a .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap}
+.links a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:15.5px;font-weight:700;padding:13px 22px;border-radius:var(--r-s);border:1px solid transparent;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-blue{background:var(--blue);color:#fff!important;box-shadow:0 1px 2px rgba(33,101,179,.25)}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-line{background:#fff;color:var(--head)!important;border-color:#D7DBE0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.btn-line:hover{border-color:#B9BFC7}
+.btn-sm{padding:9px 16px;font-size:14.5px}
+.hero{padding:84px 0 92px;background:linear-gradient(#fff, #fff 60%, var(--soft))}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:64px;align-items:center}
+.hero .wrap > *{min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
+.eyebrow .bits{color:var(--green);font-weight:500}
+h1{font-size:clamp(42px,5.4vw,62px);line-height:1.08;font-weight:800;color:var(--head);letter-spacing:-.02em}
+h1 .hl{color:var(--blue)}
+.lede{font-size:19.5px;line-height:1.6;color:var(--grey);max-width:31em;margin:24px 0 34px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.fine{margin-top:20px;color:var(--grey-2);font-size:14.5px}
+.lookup{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:8px 8px 8px 18px;margin-bottom:18px}
+.lookup .q{flex:1;color:var(--grey-2);font-size:15px}
+.lookup .q b{color:var(--head);font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-l);overflow:hidden}
+.card-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card-head h4{font-size:17px;font-weight:800;color:var(--head)}
+.card-head .refresh{font-size:12.5px;font-weight:700;color:var(--green-s);letter-spacing:.04em;margin-left:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.stats div{padding:14px 20px;border-right:1px solid var(--line-2)}
+.stats div:last-child{border-right:0}
+.stats .n{display:block;font-size:24px;font-weight:800;color:var(--head);margin-top:2px;font-variant-numeric:tabular-nums}
+.stats .n.warn{color:var(--orange)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:13px;font-weight:600;color:var(--grey);text-align:left;padding:10px 20px;border-bottom:1px solid #D9DEE3;background:#fff}
+td{padding:12px 18px;border-bottom:1px solid var(--line-2);color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.pol{font-weight:700;color:var(--head)}
+td.pol small{display:block;font-weight:400;color:var(--grey-2);font-size:12px}
+td.num,th.num{text-align:right}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:4px;color:#fff;line-height:1.35}
+.tag.ok{background:var(--green-s)}
+.tag.miss{background:var(--red)}
+.tag.rate{background:var(--orange)}
+.tag.claw{background:#E9A23B}
+.tag svg{width:10px;height:10px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--soft);border-top:1px solid var(--line);font-size:13px;color:var(--grey-2)}
+.fit{background:var(--soft);border-bottom:1px solid var(--line-2)}
+.fit .wrap{display:flex;gap:34px;align-items:center;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.fit ul{display:flex;gap:12px;list-style:none;flex-wrap:wrap}
+.fit li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:600;color:var(--head);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+section{padding:104px 0}
+section.alt{background:var(--soft)}
+.sec-head{max-width:760px;margin-bottom:56px}
+.sec-head .mono{display:block;margin-bottom:14px}
+.sec-head .mono .bits{color:var(--blue)}
+h2{font-size:clamp(32px,3.8vw,44px);line-height:1.15;font-weight:800;color:var(--head);letter-spacing:-.015em}
+h2 .hl{color:var(--blue)}
+.sec-head p{margin-top:16px;font-size:18.5px;color:var(--grey)}
+h3{font-size:19px;font-weight:800;color:var(--head);margin-bottom:8px;letter-spacing:-.005em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:28px 28px 26px}
+.tile .ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;margin-bottom:18px}
+.tile p{color:var(--grey);font-size:16px}
+.ico.b{background:var(--blue-t);color:var(--blue)} .ico.g{background:var(--green-t);color:var(--green)} .ico.o{background:var(--orange-t);color:var(--orange)}
+.ico svg{width:22px;height:22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:26px 24px}
+.step .num{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px}
+.step .num i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:13px;background:var(--blue-t);color:var(--blue);font-weight:500}
+.step.you .num i{background:var(--green-t);color:var(--green)}
+.step p{color:var(--grey);font-size:15.5px}
+.pair{display:grid;grid-template-columns:1fr 92px 1fr;align-items:stretch}
+.pair .side{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:22px 24px}
+.pair .side h4{font-size:15px;font-weight:800;color:var(--head);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line-2);font-size:15px;font-variant-numeric:tabular-nums}
+.row:last-child{border-bottom:0}
+.row span:first-child{font-weight:700;color:var(--head)}
+.row.bad span:last-child{color:var(--red);font-weight:700}
+.mid{display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:58px 0 14px}
+.mid span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800}
+.mid .y{background:var(--green-t);color:var(--green)}
+.mid .n{background:var(--red-t);color:var(--red)}
+.pair-note{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.note{background:var(--blue-t);border-radius:var(--r);padding:20px 24px;color:#2F4A6B;font-size:16px}
+.note.g{background:var(--green-t);color:#2C5A4C}
+.beta-panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-l);overflow:hidden}
+.beta-top{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:48px 48px 40px;background:linear-gradient(135deg,var(--blue-t),#fff 70%)}
+.places{justify-self:end}
+.ring{width:132px;height:132px;border-radius:50%;border:10px solid var(--blue);background:#fff;display:grid;place-items:center;box-shadow:0 0 0 8px var(--blue-t)}
+.ring b{display:block;font-size:44px;font-weight:800;color:var(--head);line-height:1;text-align:center}
+.ring small{display:block;font-size:12px;font-weight:700;color:var(--grey);text-align:center;letter-spacing:.06em}
+.beta-cols{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.beta-cols > div{padding:32px 36px;border-right:1px solid var(--line-2)}
+.beta-cols > div:last-child{border-right:0}
+.beta-cols ul{list-style:none;margin-top:14px}
+.beta-cols li{display:flex;gap:11px;padding:8px 0;font-size:15.5px;color:var(--text)}
+.beta-cols li svg{flex:none;width:18px;height:18px;margin-top:3px}
+.beta-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px 36px;background:var(--soft);border-top:1px solid var(--line)}
+.beta-foot p{color:var(--grey);font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.princ{display:flex;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:26px 28px}
+.princ p{color:var(--grey);font-size:16px}
+.dl{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:15px;font-weight:700;color:var(--blue);background:var(--blue-t);padding:8px 14px;border-radius:var(--r-s)}
+.dl:hover{background:#DCE9F8}
+.princ .ico{flex:none;width:42px;height:42px;border-radius:10px;display:grid;place-items:center}
+.flat{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;background:var(--green-t);border:1px solid #CFE8DF;border-radius:16px;padding:44px 48px}
+.flat p{margin-top:12px;font-size:17.5px;color:#3E5F55;max-width:36em}
+.flat .mono .bits{color:var(--green)}
+.faq{max-width:860px}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:20px 24px;font-size:17.5px;font-weight:700;color:var(--head)}
+summary::-webkit-details-marker{display:none}
+summary .mono{color:var(--blue);font-size:12px}
+summary .pm{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--soft-2);display:grid;place-items:center;color:var(--grey);font-size:18px;font-weight:400;transition:transform .2s;flex:none}
+details[open] summary .pm{transform:rotate(45deg);background:var(--blue-t);color:var(--blue)}
+details p{padding:0 24px 22px 62px;color:var(--grey);font-size:16px}
+.close-card{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-l);padding:52px}
+.close-card p{color:var(--grey);margin-bottom:22px}
+.close-card .mail{display:block;margin-top:14px;font-family:var(--mono);font-size:13.5px}
+footer{background:var(--soft);border-top:1px solid var(--line);font-size:14.5px;color:var(--grey)}
+footer .wrap{padding-top:44px;padding-bottom:34px}
+.foot-top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.foot-links{display:flex;gap:26px;flex-wrap:wrap}
+.foot-links a{color:var(--text);font-weight:600}
+.legal{padding-top:22px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--grey-2);font-size:13px}
+@media (max-width:1000px){
+  .hero .wrap,.close-card,.beta-top{grid-template-columns:1fr}
+  .places{justify-self:start}
+  .grid3,.beta-cols{grid-template-columns:1fr}
+  .beta-cols > div{border-right:0;border-bottom:1px solid var(--line-2)}
+  .steps,.grid2,.pair-note{grid-template-columns:1fr 1fr}
+  .flat{grid-template-columns:1fr}
+  .links a:not(.btn){display:none}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  section{padding:76px 0}
+  .topbar .hide-s{display:none}
+  .steps,.grid2,.pair-note{grid-template-columns:1fr}
+  .pair{grid-template-columns:1fr}
+  .mid{flex-direction:row;padding:12px 0}
+  .beta-top,.close-card,.flat{padding:30px 24px}
+  .beta-cols > div,.beta-foot{padding:24px}
+    td,th{padding-left:12px;padding-right:12px}
+  .stats div{padding:12px}
+  .stats .n{font-size:20px}
+  .lookup .hide-s{display:none}
+  details p{padding-left:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><b>&#9679;</b>&nbsp; Closed beta applications open</span>
+    <span class="hide-s">20 agency places &middot; Free during beta &middot; <a href="#beta">Check eligibility</a></span>
+  </div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="AgencyTally home">
+      <svg width="64" height="40" viewBox="0 0 86 54" aria-hidden="true">
+        <rect width="86" height="54" rx="12" fill="#EAF2FB"/>
+        <g stroke="#2165B3" stroke-width="3.6" stroke-linecap="round"><path d="M14 14v26M21 14v26M28 14v26M35 14v26"/></g>
+        <path d="M10 33L39 21" stroke="#41A88A" stroke-width="4" stroke-linecap="round"/>
+        <g stroke="#2165B3" stroke-width="3.6" stroke-linecap="round" opacity=".55"><path d="M51 14v26M58 14v26M65 14v26"/></g>
+        <path d="M72 14v26" stroke="#2165B3" stroke-width="3.6" stroke-linecap="round" opacity=".22"/>
+      </svg>
+      <span>Agency<span class="t">Tally</span></span>
+    </a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#beta"><span class="badge blue">BETA</span>Closed beta</a>
+      <a href="#data">Your data</a>
+      <a href="#faq">FAQ</a>
+      <a href="contact.html">Contact</a>
+      <a class="btn btn-blue btn-sm" href="mailto:pilot@agencytally.com?subject=Closed%20beta%20application">Apply now</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow mono"><span class="bits">01&nbsp;10</span> Commission reconciliation &middot; automated</div>
+      <h1>Every commission, <span class="hl">accounted&nbsp;for.</span></h1>
+      <p class="lede">We check each carrier statement against your policy records, line by line, and show you exactly what is missing, short or clawed back. You get the evidence. You keep the carrier relationship.</p>
+      <div class="cta-row">
+        <a class="btn btn-blue" href="mailto:pilot@agencytally.com?subject=Closed%20beta%20application">Apply for the closed beta</a>
+        <a class="btn btn-line" href="#how">See how it works</a>
+      </div>
+      <p class="fine">For US independent P&amp;C agencies. One flat monthly fee after beta. Never a share of your commission.</p>
+    </div>
+
+    <div>
+      <div class="lookup" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A9CA0" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span class="q">Policy <b>BOP-90377</b> <span class="hide-s">&middot; Carrier B &middot; October</span></span>
+        <span class="tag miss">Missing</span>
+      </div>
+      <div class="card" role="img" aria-label="Illustrative example of an AgencyTally reconciliation report">
+        <div class="card-head">
+          <div><h4 style="display:inline">October statements</h4><span class="refresh">&#8635; UPDATED</span></div>
+          <span class="mono" style="font-size:11px">Illustrative</span>
+        </div>
+        <div class="stats">
+          <div><span class="mono" style="font-size:10.5px">Lines checked</span><span class="n">1,148</span></div>
+          <div><span class="mono" style="font-size:10.5px">Matched</span><span class="n">1,141</span></div>
+          <div><span class="mono" style="font-size:10.5px">To chase</span><span class="n warn">$1,906</span></div>
+        </div>
+        <div class="tablewrap">
+        <table>
+          <thead><tr><th>Policy</th><th class="num">Expected</th><th class="num">Paid</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td class="pol">HO-48213<small>Carrier A &middot; Homeowners</small></td><td class="num">$212.40</td><td class="num">$212.40</td><td><span class="tag ok"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.5l2.2 2.2L9.5 3.8"/></svg>Matched</span></td></tr>
+            <tr><td class="pol">BOP-90377<small>Carrier B &middot; Business owners</small></td><td class="num">$684.00</td><td class="num">&mdash;</td><td><span class="tag miss">Missing</span></td></tr>
+            <tr><td class="pol">CA-30561<small>Carrier C &middot; Commercial auto</small></td><td class="num">$1,120.00</td><td class="num">$840.00</td><td><span class="tag rate">Wrong rate</span></td></tr>
+            <tr><td class="pol">HO-77104<small>Carrier B &middot; Homeowners</small></td><td class="num">$0.00</td><td class="num">&minus;$942.00</td><td><span class="tag claw">Clawback</span></td></tr>
+            <tr><td class="pol">WC-52018<small>Carrier D &middot; Workers comp</small></td><td class="num">$388.70</td><td class="num">$388.70</td><td><span class="tag ok"><svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2"><path d="M2.5 6.5l2.2 2.2L9.5 3.8"/></svg>Matched</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="card-foot"><span>Illustrative example</span><span>Report ready in your portal</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="fit">
+  <div class="wrap">
+    <span class="mono">Built for</span>
+    <ul>
+      <li>Agencies of 5 to 30 staff</li>
+      <li>Direct bill commission</li>
+      <li>Multiple carriers</li>
+      <li>EZLynx, HawkSoft, AMS360 or spreadsheets</li>
+    </ul>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono"><span class="bits">01</span> &nbsp;The problem</span>
+      <h2>Carriers pay. Nobody has time to <span class="hl">check.</span></h2>
+      <p>Most small agencies either reconcile by hand at month end, or have quietly stopped. Both cost money you never see.</p>
+    </div>
+    <div class="grid3">
+      <div class="tile">
+        <div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
+        <h3>No two statements match</h3>
+        <p>PDFs, spreadsheets and portal downloads, each with its own layout, codes and timing. Matching them to your book takes hours.</p>
+      </div>
+      <div class="tile">
+        <div class="ico g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div>
+        <h3>The work never ends</h3>
+        <p>New business, renewals, endorsements and cancellations all move the numbers. The reconciliation starts again every statement cycle.</p>
+      </div>
+      <div class="tile">
+        <div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></div>
+        <h3>Small errors add up</h3>
+        <p>A missed renewal, a wrong rate or an unexplained clawback rarely announces itself. Unchecked, it simply becomes lost revenue.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono"><span class="bits">10</span> &nbsp;How it works</span>
+      <h2>Four steps. You do <span class="hl">one.</span></h2>
+      <p>Our automation, checked by people who read commission statements for a living, does the matching. You act on a short list.</p>
+    </div>
+    <div class="steps">
+      <div class="step you"><span class="num mono"><i>1</i>You</span><h3>Share your statements</h3><p>Forward carrier statements and a policy export from your agency system. No new software to learn.</p></div>
+      <div class="step"><span class="num mono"><i>2</i>Us</span><h3>We read every format</h3><p>Each statement line is captured and standardized, whatever the carrier and whatever the layout.</p></div>
+      <div class="step"><span class="num mono"><i>3</i>Us</span><h3>We match line by line</h3><p>Every line is checked against the policy, the premium and the agreed rate. Exceptions are reviewed before they reach you.</p></div>
+      <div class="step"><span class="num mono"><i>4</i>Us</span><h3>You get the short list</h3><p>A clear report in your secure portal: what is missing, what is short and why, ready for your team to chase.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="picture">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono"><span class="bits">11</span> &nbsp;The full picture</span>
+      <h2>Two halves of one picture, <span class="hl">locked together.</span></h2>
+      <p>Your book of business says what you should be paid. Carrier statements say what you were paid. We fit them together so the gaps are impossible to miss.</p>
+    </div>
+    <div class="pair">
+      <div class="side">
+        <h4>Your policy records <span class="mono" style="font-size:10.5px">Expected</span></h4>
+        <div class="row"><span>HO-48213</span><span>$212.40</span></div>
+        <div class="row"><span>BOP-90377</span><span>$684.00</span></div>
+        <div class="row"><span>CA-30561</span><span>$1,120.00</span></div>
+        <div class="row"><span>PA-11829</span><span>$96.15</span></div>
+      </div>
+      <div class="mid" aria-hidden="true"><span class="y">&#10003;</span><span class="n">&#10005;</span><span class="n">&ne;</span><span class="y">&#10003;</span></div>
+      <div class="side">
+        <h4>Carrier statements <span class="mono" style="font-size:10.5px">Paid</span></h4>
+        <div class="row"><span>HO-48213</span><span>$212.40</span></div>
+        <div class="row bad"><span>BOP-90377</span><span>Not paid</span></div>
+        <div class="row bad"><span>CA-30561</span><span>$840.00</span></div>
+        <div class="row"><span>PA-11829</span><span>$96.15</span></div>
+      </div>
+    </div>
+    <div class="pair-note">
+      <div class="note">We do not sell insurance, contact your clients or speak to carriers on your behalf. We give your team the evidence, line by line, so each chase takes minutes instead of an afternoon.</div>
+      <div class="note g">Reports download as clean spreadsheets, and we are building exports for the most common agency systems so nothing gets typed twice.</div>
+    </div>
+  </div>
+</section>
+
+<section id="beta" class="alt">
+  <div class="wrap">
+    <div class="beta-panel">
+      <div class="beta-top">
+        <div>
+          <span class="mono"><span class="badge blue" style="font-family:var(--sans);margin-right:8px">BETA</span>Closed beta</span>
+          <h2 style="margin-top:16px">Twenty agencies. <span class="hl">Free</span> while we build it with you.</h2>
+          <p style="margin-top:14px;font-size:18px;color:var(--grey)">We are opening a closed beta to make sure every system, statement format and report works perfectly before public launch. Places are limited and reviewed personally.</p>
+        </div>
+        <div class="places"><div class="ring"><div><b>20</b><small>PLACES</small></div></div></div>
+      </div>
+      <div class="beta-cols">
+        <div>
+          <h3>Who qualifies</h3>
+          <ul>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#EAF2FB"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#2165B3" stroke-width="2" stroke-linecap="round"/></svg>A US independent property and casualty agency</li>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#EAF2FB"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#2165B3" stroke-width="2" stroke-linecap="round"/></svg>Roughly 5 to 30 staff</li>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#EAF2FB"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#2165B3" stroke-width="2" stroke-linecap="round"/></svg>Direct bill commission from several carriers</li>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#EAF2FB"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#2165B3" stroke-width="2" stroke-linecap="round"/></svg>Recent statements you can share once our data agreement is signed</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What you get</h3>
+          <ul>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E8F5F0"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#41A88A" stroke-width="2" stroke-linecap="round"/></svg>Full reconciliation, free for the beta period</li>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E8F5F0"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#41A88A" stroke-width="2" stroke-linecap="round"/></svg>A clear exception report each cycle</li>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E8F5F0"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#41A88A" stroke-width="2" stroke-linecap="round"/></svg>A direct line to the team building the service</li>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#E8F5F0"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#41A88A" stroke-width="2" stroke-linecap="round"/></svg>A say in how reports and the portal work</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What we ask</h3>
+          <ul>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#FEF0EA"/><circle cx="10" cy="10" r="2.6" fill="#F05422"/></svg>Honest feedback after each cycle</li>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#FEF0EA"/><circle cx="10" cy="10" r="2.6" fill="#F05422"/></svg>A short call at the start and end of the beta</li>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#FEF0EA"/><circle cx="10" cy="10" r="2.6" fill="#F05422"/></svg>Patience while we tune new carrier formats</li>
+            <li><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="#FEF0EA"/><circle cx="10" cy="10" r="2.6" fill="#F05422"/></svg>No commitment to buy afterward</li>
+          </ul>
+        </div>
+      </div>
+      <div class="beta-foot">
+        <p>Applications take two minutes. No statements or policy data needed to apply.</p>
+        <a class="btn btn-blue" href="mailto:pilot@agencytally.com?subject=Closed%20beta%20application">Apply for a place</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono"><span class="bits">100</span> &nbsp;Your data</span>
+      <h2>Handled like it is <span class="hl">your</span> business. Because it is.</h2>
+      <p>Commission statements contain your clients' policy details. We treat them that way from the very first file.</p>
+    </div>
+    <div class="grid2">
+      <div class="princ"><div class="ico b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></div><div><h3>Nothing is uploaded through this website</h3><p>Applying for the beta asks only for your name, agency and contact details. No statements, no policy data.</p></div></div>
+      <div class="princ"><div class="ico g"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 15l2 2 4-4"/></svg></div><div><h3>Agreement first, files second</h3><p>Before any statement is shared, every beta agency receives our written data security policy and signs a data agreement.</p><a class="dl" href="AgencyTally_Data_Agreement_SAMPLE.pdf" download><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Download a sample of the agreement (PDF)</a></div></div>
+      <div class="princ"><div class="ico b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div><h3>Access on a need-to-know basis</h3><p>Your files are used only to reconcile your commission. They are never sold, shared or used to market to your clients.</p></div></div>
+      <div class="princ"><div class="ico o"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></div><div><h3>Back office only</h3><p>We do not sell, solicit or negotiate insurance, and we do no claims work of any kind. We check numbers. That is all.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <div class="flat">
+      <div>
+        <span class="mono"><span class="bits">101</span> &nbsp;Pricing principle</span>
+        <h2 style="margin-top:12px">One flat monthly fee. Never a cut of <span style="color:var(--green)">your</span> commission.</h2>
+        <p>After the beta, AgencyTally is a simple monthly subscription, paid month to month. What we find for you stays yours, in full.</p>
+      </div>
+      <a class="btn btn-blue" href="mailto:pilot@agencytally.com?subject=Closed%20beta%20application">Apply now</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono"><span class="bits">110</span> &nbsp;Questions</span>
+      <h2>Before you <span class="hl">apply.</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary><span class="mono">01</span>Is the closed beta really free?<span class="pm">+</span></summary><p>Yes. Beta agencies pay nothing for reconciliation during the beta period, and there is no obligation to subscribe afterward.</p></details>
+      <details><summary><span class="mono">02</span>Do I need to change my agency software?<span class="pm">+</span></summary><p>No. We work from the statements you already receive and a standard policy export from your current system or spreadsheet.</p></details>
+      <details><summary><span class="mono">03</span>Will you contact my carriers or clients?<span class="pm">+</span></summary><p>Never. We hand your team the evidence. You decide what to chase and how. Your relationships stay entirely yours.</p></details>
+      <details><summary><span class="mono">04</span>Why not just do this ourselves?<span class="pm">+</span></summary><p>You could. Most agencies find the hours never appear. We deliver the finished result, every cycle, so your team only spends time on the items that need action.</p></details>
+      <details><summary><span class="mono">05</span>How will pricing work after the beta?<span class="pm">+</span></summary><p>A flat monthly fee, paid month to month, with no long contracts. We will never charge a percentage of the commission we help you recover.</p></details>
+      <details><summary><span class="mono">06</span>Who is behind AgencyTally?<span class="pm">+</span></summary><p>AgencyTally is a trading name of Data Jigsaw Limited, a company registered in England and Wales. Our team has many years of experience reconciling supplier commission statements in the UK commercial energy market, and we are bringing that discipline to US independent agencies.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="close-card">
+      <h2>Find out what your statements are <span class="hl">not</span> telling you.</h2>
+      <div>
+        <p>Applications take two minutes. We review each one personally and reply within two working days.</p>
+        <a class="btn btn-blue" href="mailto:pilot@agencytally.com?subject=Closed%20beta%20application">Apply for the closed beta</a>
+        <a class="mail" href="mailto:pilot@agencytally.com">pilot@agencytally.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top" style="font-size:18px">
+        <svg width="44" height="28" viewBox="0 0 86 54" aria-hidden="true"><rect width="86" height="54" rx="12" fill="#EAF2FB"/><g stroke="#2165B3" stroke-width="3.6" stroke-linecap="round"><path d="M14 14v26M21 14v26M28 14v26M35 14v26"/></g><path d="M10 33L39 21" stroke="#41A88A" stroke-width="4" stroke-linecap="round"/><g stroke="#2165B3" stroke-width="3.6" stroke-linecap="round" opacity=".55"><path d="M51 14v26M58 14v26M65 14v26"/></g><path d="M72 14v26" stroke="#2165B3" stroke-width="3.6" stroke-linecap="round" opacity=".22"/></svg>
+        <span>Agency<span class="t">Tally</span></span>
+      </a>
+      <div class="foot-links"><a href="#how">How it works</a><a href="#beta">Closed beta</a><a href="#data">Your data</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></div>
+    </div>
+    <div class="legal">
+      <span>AgencyTally is a trading name of Data Jigsaw Limited. Registered in England and Wales, company number 09655831.</span>
+      <span>&copy; <span id="y">2026</span> Data Jigsaw Limited</span>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
