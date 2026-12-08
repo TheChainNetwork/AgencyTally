@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beta results | AgencyTally</title>
+<meta name="description" content="Live AgencyTally beta results: statement checks and accuracy by carrier, confirmed by agencies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23EAF2FB'/%3E%3Cg stroke='%232165B3' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M17 18v28M25 18v28M33 18v28M41 18v28'/%3E%3C/g%3E%3Cpath d='M12 38L47 25' stroke='%2341A88A' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600;6..12,700;6..12,800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--soft:#F7F8FA;--line:#E5E8EC;--line-2:#EEF0F3;--head:#3B3C3E;--text:#4A4A4A;--grey:#6D6E70;--grey-2:#9A9CA0;--blue:#2165B3;--blue-d:#1A5496;--blue-t:#EAF2FB;--green:#41A88A;--green-t:#E8F5F0;--sh:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.06)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--text);font-family:"Nunito Sans",Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:"Geist Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+nav{border-bottom:1px solid var(--line-2)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;color:var(--head)}
+.brand .t{color:var(--blue)}
+.links{display:flex;gap:30px;align-items:center}
+.links a{color:var(--head);font-weight:600;font-size:15.5px}
+.btn{display:inline-flex;align-items:center;font-weight:700;font-size:15px;padding:10px 18px;border-radius:6px;background:var(--blue);color:#fff!important}
+.btn:hover{background:var(--blue-d)}
+main{background:linear-gradient(#fff,#fff 40%,var(--soft));padding:80px 0 104px}
+h1{font-size:clamp(38px,4.6vw,52px);line-height:1.1;font-weight:800;color:var(--head);letter-spacing:-.02em;margin:14px 0 14px}
+h1 .hl{color:var(--blue)}
+.lede{font-size:19px;color:var(--grey);max-width:34em;margin-bottom:48px}
+.bits{color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:28px}
+.ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;margin-bottom:18px;background:var(--blue-t);color:var(--blue)}
+.ico.g{background:var(--green-t);color:var(--green)}
+.card h3{font-size:19px;font-weight:800;color:var(--head);margin-bottom:6px}
+.card p{color:var(--grey);font-size:16px;margin-bottom:14px}
+.card .addr{font-family:"Geist Mono",monospace;font-size:14px}
+.card address{font-style:normal;color:var(--text);font-size:16px}
+.note{margin-top:22px;background:var(--blue-t);border-radius:10px;padding:18px 24px;color:#2F4A6B;font-size:15.5px}
+footer{background:var(--soft);border-top:1px solid var(--line);font-size:13px;color:var(--grey-2)}
+footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--text);font-weight:600}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.links a:not(.btn){display:none}}
+.lf{background:#F7F8FA;border-top:1px solid #E5E8EC;font-size:13px;color:#9A9CA0}.lf .wrap{max-width:1180px;margin:0 auto;padding:22px 28px}.lf-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.lf-links{display:flex;gap:22px;flex-wrap:wrap}.lf-links a{color:#4A4A4A;font-weight:600;text-decoration:none}.lf-links a:hover{color:#2165B3}.lf-tag{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.1em;color:#B4B7BB}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);padding:20px 22px}
+.fact b{display:block;font-size:22px;color:var(--head);font-weight:800}
+.fact span{color:var(--grey);font-size:15px}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-family:"Geist Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);font-weight:500;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+td{padding:13px 18px;border-bottom:1px solid var(--line-2);color:var(--text)}
+tr:last-child td{border-bottom:0}
+td.n{font-family:"Geist Mono",monospace;font-size:14px;color:var(--head)}
+td.c{font-weight:700;color:var(--head)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.pill.wait{background:var(--soft);color:var(--grey)}
+.pill.run{background:var(--blue-t);color:var(--blue)}
+.pill.ok{background:var(--green-t);color:var(--green)}
+.dash{color:var(--grey-2)}
+.upd{margin:14px 0 0;font-size:14px;color:var(--grey)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.how div{background:var(--blue-t);border-radius:10px;padding:18px 20px;color:#2F4A6B;font-size:15px}
+.how b{display:block;color:var(--head);font-size:16px;margin-bottom:4px}
+h2{font-size:26px;font-weight:800;color:var(--head);margin:48px 0 6px}
+@media(max-width:900px){.facts,.how{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="AgencyTally home">
+      <svg width="64" height="40" viewBox="0 0 86 54" aria-hidden="true"><rect width="86" height="54" rx="12" fill="#EAF2FB"/><g stroke="#2165B3" stroke-width="3.6" stroke-linecap="round"><path d="M14 14v26M21 14v26M28 14v26M35 14v26"/></g><path d="M10 33L39 21" stroke="#41A88A" stroke-width="4" stroke-linecap="round"/><g stroke="#2165B3" stroke-width="3.6" stroke-linecap="round" opacity=".55"><path d="M51 14v26M58 14v26M65 14v26"/></g><path d="M72 14v26" stroke="#2165B3" stroke-width="3.6" stroke-linecap="round" opacity=".22"/></svg>
+      <span>Agency<span class="t">Tally</span></span>
+    </a>
+    <div class="links">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#beta">Closed beta</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="beta-results.html">Beta results</a>
+      <a class="btn" href="mailto:pilot@agencytally.com?subject=Closed%20beta%20application">Apply now</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <span class="mono"><span class="bits">110</span> &nbsp;Beta results</span>
+    <h1>Accuracy, <span class="hl">carrier by carrier.</span></h1>
+    <p class="lede">Every figure on this page is confirmed by a founding beta agency against its own reconciliation. We never score ourselves.</p>
+
+    <div class="facts">
+      <div class="fact"><b>20 places</b><span>Founding beta for independent agencies</span></div>
+      <div class="fact"><b>3 rounds</b><span>June, July and August 2026 statements, one month at a time</span></div>
+      <div class="fact"><b id="tot">Opening</b><span id="totl">Results appear here as agencies confirm each round</span></div>
+    </div>
+
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Carrier</th><th>Statement checks</th><th>Round 1 &middot; June</th><th>Round 2 &middot; July</th><th>Round 3 &middot; August</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="upd">Last updated <span id="upd"></span>. Carrier not listed? Tell us at <a href="mailto:pilot@agencytally.com">pilot@agencytally.com</a>.</p>
+
+    <h2>How we measure accuracy</h2>
+    <div class="how">
+      <div><b>The agency checks us</b>Each agency compares our report with its own reconciliation for the same month and tells us what we got right, what we missed and what we flagged wrongly.</div>
+      <div><b>The score</b>Items we got right, divided by all items the agency confirms. Anything we missed or flagged wrongly counts against us.</div>
+      <div><b>The green tick</b>A carrier gets a green tick when the latest confirmed round scores 100%. Each round's feedback improves the next.</div>
+    </div>
+  </div>
+</main>
+
+
+<footer class="lf"><div class="wrap"><div class="lf-row"><span>&copy; 2026 Data Jigsaw Limited, trading as AgencyTally. Registered in England and Wales, company number 09655831.</span><nav class="lf-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Standard Service Terms</a><a href="cookies.html">Cookie Notice</a><a href="#" data-cookie-settings>Cookie settings</a></nav><span class="lf-tag">COMMISSION RECONCILIATION &middot; AUTOMATED</span></div></div></footer>
+<script src="consent.js"></script>
+<script>
+(function(){
+  // Real figures only. Agent updates this block after each agency confirms a round.
+  // checks: statement checks completed. r1, r2, r3: accuracy % confirmed by agencies, or null.
+  var UPDATED = "8 December 2026";
+  var DATA = [
+    ["Travelers",0,null,null,null],["The Hartford",0,null,null,null],["Liberty Mutual and Safeco",0,null,null,null],
+    ["Progressive",0,null,null,null],["Nationwide",0,null,null,null],["Chubb",0,null,null,null],
+    ["Auto-Owners",0,null,null,null],["Erie",0,null,null,null],["Cincinnati Insurance",0,null,null,null],
+    ["Hanover",0,null,null,null],["Selective",0,null,null,null],["Westfield",0,null,null,null],
+    ["Grange",0,null,null,null],["Berkshire Hathaway GUARD",0,null,null,null],["EMPLOYERS",0,null,null,null],
+    ["AmTrust",0,null,null,null],["Foremost",0,null,null,null]
+  ];
+  var tb=document.getElementById('rows'), total=0;
+  function pc(v){return v===null?'<span class="dash">&ndash;</span>':v.toFixed(v%1?1:0)+'%';}
+  DATA.forEach(function(d){
+    total+=d[1];
+    var last=d[4]!==null?d[4]:(d[3]!==null?d[3]:d[2]);
+    var st=last===null?(d[1]?'<span class="pill run">In progress</span>':'<span class="pill wait">Awaiting statements</span>')
+      :(last===100?'<span class="pill ok">&#10003; 100% confirmed</span>':'<span class="pill run">Improving</span>');
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td class="c">'+d[0]+'</td><td class="n">'+d[1]+'</td><td class="n">'+pc(d[2])+'</td><td class="n">'+pc(d[3])+'</td><td class="n">'+pc(d[4])+'</td><td>'+st+'</td>';
+    tb.appendChild(tr);
+  });
+  document.getElementById('upd').textContent=UPDATED;
+  if(total>0){document.getElementById('tot').textContent=total;document.getElementById('totl').textContent='Statement checks completed in the beta';}
+})();
+</script>
+
+</body>
+</html>
