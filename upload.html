@@ -126,7 +126,7 @@ footer a{color:var(--text);font-weight:600}
 <script src="consent.js"></script>
 <script>
 (function(){
-  var SITEKEY = ""; // Cloudflare Turnstile site key, added when the upload service opens
+  var SITEKEY = "0x4AAAAAAGl9ZFg-xMiQ0BGY"; // Cloudflare Turnstile site key
   var f=document.getElementById('up'), m=document.getElementById('msg'), b=document.getElementById('go');
   if(SITEKEY){
     var s=document.createElement('script'); s.src='https://challenges.cloudflare.com/turnstile/v0/api.js'; s.async=true; document.head.appendChild(s);
@@ -144,7 +144,7 @@ footer a{color:var(--text);font-weight:600}
     if(!SITEKEY) return say('The upload service is not open yet. Your welcome email will tell you when it opens. Please do not email files.');
     var fd=new FormData(f); fd.set('licence_code',code);
     b.disabled=true; say('Uploading. Please keep this page open.',true);
-    fetch('/api/upload',{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return {message:'Upload failed. Please try again.'};}).then(function(j){return [r.ok,j];});})
+    fetch('https://api.agencytally.com/api/upload',{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return {message:'Upload failed. Please try again.'};}).then(function(j){return [r.ok,j];});})
     .then(function(x){say(x[1].message,x[0]); if(x[0]) f.reset(); if(window.turnstile) turnstile.reset();})
     .catch(function(){say('Upload failed. Please check your connection and try again.');})
     .finally(function(){b.disabled=false;});
